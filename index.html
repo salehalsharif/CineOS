@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineOS — Cinematic Story Operating System</title>
+  <meta name="description"
+    content="CineOS is a Cinematic Story Operating System that helps writers develop stories through a structured process." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════ SCREEN 1: PROJECT CREATION ═══════════════════════ -->
+  <div id="screen-create" class="screen active">
+    <div class="create-bg"></div>
+    <div class="create-container">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <div>
+          <div class="logo-title">CineOS</div>
+          <div class="logo-sub">Cinematic Story Operating System</div>
+        </div>
+      </div>
+      <div class="create-card">
+        <div class="card-header">
+          <span class="stage-badge">STAGE 1</span>
+          <h1>New Project</h1>
+          <p>Define your cinematic vision before entering the Writers Room.</p>
+        </div>
+        <div class="form-group">
+          <label for="project-title">Project Title</label>
+          <input type="text" id="project-title" placeholder="e.g. The Last Meridian" autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Format</label>
+            <div class="type-select" id="type-select">
+              <button class="type-btn active" data-value="short">Short Film</button>
+              <button class="type-btn" data-value="feature">Feature Film</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="genre-select">Genre</label>
+            <div class="custom-select-wrapper">
+              <select id="genre-select">
+                <option value="">— Select Genre —</option>
+                <option value="Drama">Drama</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Horror">Horror</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Action">Action</option>
+                <option value="Romance">Romance</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Documentary">Documentary</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Crime">Crime</option>
+                <option value="Coming-of-Age">Coming-of-Age</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+        </div>
+        <button class="cta-btn" id="enter-room-btn" onclick="enterWritersRoom()">
+          <span>Enter Writers Room</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+      <div class="create-footer">Stage 1 of 3 · Project Setup</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SCREEN 2: WRITERS ROOM — IDEA STAGE ═══════════════════════ -->
+  <div id="screen-room" class="screen">
+    <header class="room-header">
+      <div class="room-header-left">
+        <span class="logo-icon-sm">◈</span>
+        <span class="room-logo-text">CineOS</span>
+        <span class="room-separator">|</span>
+        <span id="room-project-name" class="room-project-name">Project Title</span>
+        <span class="room-badge" id="room-badge">Short · Drama</span>
+      </div>
+      <div class="room-header-right">
+        <div class="brain-pill" id="brain-pill">
+          <span class="brain-pill-dot" id="brain-pill-dot"></span>
+          <span class="brain-pill-text" id="brain-pill-text">Story Brain — Empty</span>
+        </div>
+        <div class="stage-indicator">
+          <div class="stage-dot active"></div>
+          <span>Writers Room · Idea</span>
+        </div>
+        <button class="back-btn" onclick="goBack()">← New Project</button>
+      </div>
+    </header>
+
+    <main class="room-layout">
+      <!-- LEFT: Discussion -->
+      <section class="panel panel-discussion" id="panel-discussion">
+        <div class="panel-title">
+          <span class="panel-icon">🎬</span>
+          Writers Room Discussion
+          <span class="live-badge" id="live-badge" style="display:none">● LIVE</span>
+        </div>
+        <div class="context-banner" id="context-banner" style="display:none">
+          <span class="context-banner-icon">◈</span>
+          <div class="context-banner-text">
+            <strong>Story Brain Active</strong>
+            <span id="context-banner-detail">Writers are aware of the locked story.</span>
+          </div>
+        </div>
+        <div class="discussion-feed" id="discussion-feed">
+          <div class="discussion-empty">
+            <div class="empty-icon">✦</div>
+            <p>The room is quiet.<br />Ask the writers what to create.</p>
+          </div>
+        </div>
+        <div class="discussion-input-area" id="discussion-input-area">
+          <input type="text" id="user-prompt" placeholder='e.g. "What should we write?"' />
+          <button class="send-btn" id="send-btn" onclick="startDiscussion()">
+            <span>Ask the Room</span><span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-column">
+        <section class="panel panel-options" id="panel-options">
+          <div class="panel-title">
+            <span class="panel-icon">✦</span>Story Options
+          </div>
+          <div class="options-list" id="options-list">
+            <div class="options-empty">
+              <div class="empty-icon">◎</div>
+              <p>Final story directions<br />will appear here after<br />the room debates.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-summary" id="panel-summary">
+          <div class="panel-title">
+            <span class="panel-icon">◈</span>
+            Story Summary
+            <span class="brain-badge" id="brain-badge">BRAIN EMPTY</span>
+          </div>
+          <div class="summary-empty" id="summary-empty">
+            <div class="empty-icon" style="font-size:1.2rem">◈</div>
+            <p>No decision locked yet.<br />Select a story direction above.</p>
+          </div>
+          <div class="summary-filled" id="summary-filled" style="display:none">
+            <div class="summary-row">
+              <div class="summary-label">SELECTED IDEA</div>
+              <div class="summary-title" id="summary-title">—</div>
+              <div class="summary-desc" id="summary-desc">—</div>
+            </div>
+            <div class="summary-row" id="summary-logline-row" style="display:none">
+              <div class="summary-label">LOGLINE</div>
+              <div class="summary-logline-text" id="summary-logline-text">—</div>
+            </div>
+            <div class="summary-meta-row">
+              <div class="summary-chip">
+                <div class="chip-label">GENRE</div>
+                <div class="chip-value" id="summary-genre">—</div>
+              </div>
+              <div class="summary-chip">
+                <div class="chip-label">FORMAT</div>
+                <div class="chip-value" id="summary-format">—</div>
+              </div>
+              <div class="summary-chip">
+                <div class="chip-label">HOOK</div>
+                <div class="chip-value chip-hook" id="summary-hook">—</div>
+              </div>
+            </div>
+            <div class="summary-decisions" id="summary-decisions"></div>
+            <div class="summary-actions">
+              <button class="proceed-btn" id="proceed-btn" onclick="goToLoglineStage()" style="display:none">
+                Proceed to Logline Stage →
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="room-footer">
+      <div class="status-bar">
+        <div class="status-bar-left">
+          <span class="status-dot-idle" id="status-dot"></span>
+          <span id="status-text">Waiting for Writers Room session…</span>
+        </div>
+        <div class="status-bar-right">
+          <span class="status-decisions" id="status-decisions">0 decisions locked</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════ SCREEN 3: LOGLINE STAGE ═══════════════════════ -->
+  <div id="screen-logline" class="screen">
+
+    <header class="room-header">
+      <div class="room-header-left">
+        <span class="logo-icon-sm">◈</span>
+        <span class="room-logo-text">CineOS</span>
+        <span class="room-separator">|</span>
+        <span id="ll-project-name" class="room-project-name">Project Title</span>
+        <span class="room-badge" id="ll-badge">Short · Drama</span>
+      </div>
+      <div class="room-header-right">
+        <div class="brain-pill has-data" id="ll-brain-pill">
+          <span class="brain-pill-dot"></span>
+          <span id="ll-brain-text">Story Brain Active</span>
+        </div>
+        <div class="stage-indicator">
+          <div class="stage-dot active"></div>
+          <span>Writers Room · Logline</span>
+        </div>
+        <button class="back-btn" onclick="goToIdeaStage()">← Idea Stage</button>
+      </div>
+    </header>
+
+    <!-- Locked Idea Context Bar -->
+    <div class="idea-context-bar">
+      <div class="idea-context-label">LOCKED IDEA</div>
+      <div class="idea-context-title" id="ll-idea-title">—</div>
+      <div class="idea-context-hook" id="ll-idea-hook">—</div>
+    </div>
+
+    <main class="logline-layout">
+
+      <!-- LEFT: Logline Discussion -->
+      <section class="panel panel-discussion" id="ll-discussion-panel">
+        <div class="panel-title">
+          <span class="panel-icon">✍️</span>
+          Logline Writers Room
+          <span class="live-badge" id="ll-live-badge" style="display:none">● LIVE</span>
+        </div>
+        <div class="discussion-feed" id="ll-discussion-feed">
+          <div class="discussion-empty">
+            <div class="empty-icon">✦</div>
+            <p>Ready to craft the logline.<br />Click below to begin.</p>
+          </div>
+        </div>
+        <div class="discussion-input-area" id="ll-input-area">
+          <input type="text" id="ll-prompt" placeholder='"Write our logline."' />
+          <button class="send-btn" id="ll-send-btn" onclick="startLoglineDiscussion()">
+            <span>Craft Loglines</span><span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CENTER: Logline Options -->
+      <section class="panel panel-ll-options" id="ll-options-panel">
+        <div class="panel-title">
+          <span class="panel-icon">✦</span>
+          Logline Options
+        </div>
+        <div class="ll-options-list" id="ll-options-list">
+          <div class="options-empty">
+            <div class="empty-icon">◎</div>
+            <p>Three logline directions<br />will appear here after<br />the writers debate.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Testing Panel -->
+      <section class="panel panel-testing" id="ll-testing-panel">
+        <div class="panel-title">
+          <span class="panel-icon">◎</span>
+          Logline Testing
+        </div>
+
+        <div class="testing-empty" id="testing-empty">
+          <div class="empty-icon" style="font-size:1.2rem">◎</div>
+          <p>Select a logline to run<br />the Story Test.</p>
+        </div>
+
+        <div class="testing-results" id="testing-results" style="display:none">
+
+          <!-- Score Ring -->
+          <div class="score-header">
+            <div class="score-ring" id="score-ring">
+              <svg viewBox="0 0 60 60">
+                <circle class="score-bg" cx="30" cy="30" r="24" />
+                <circle class="score-fill" id="score-circle" cx="30" cy="30" r="24" stroke-dasharray="150.8"
+                  stroke-dashoffset="150.8" />
+              </svg>
+              <div class="score-number" id="score-number">—</div>
+            </div>
+            <div class="score-meta">
+              <div class="score-label">STORY TEST SCORE</div>
+              <div class="score-verdict" id="score-verdict">—</div>
+              <div class="score-logline-preview" id="score-logline-preview">—</div>
+            </div>
+          </div>
+
+          <!-- Criteria Bars -->
+          <div class="criteria-list" id="criteria-list"></div>
+
+          <!-- Strengths / Weaknesses -->
+          <div class="sw-section" id="sw-section"></div>
+
+          <!-- Improvement Loop (shown when score < 7) -->
+          <div class="improvement-section" id="improvement-section" style="display:none">
+            <div class="improvement-header">
+              <span class="improvement-icon">⟳</span>
+              <span class="improvement-title">Suggested Improvements</span>
+            </div>
+            <div class="improvement-list" id="improvement-list"></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="testing-actions" id="testing-actions" style="display:none">
+            <button class="proceed-btn" onclick="lockLoglineAndContinue()">
+              Lock Logline &amp; Continue →
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="room-footer">
+      <div class="status-bar">
+        <div class="status-bar-left">
+          <span class="status-dot-idle" id="ll-status-dot"></span>
+          <span id="ll-status-text">Ready — start logline discussion.</span>
+        </div>
+        <div class="status-bar-right">
+          <span class="status-decisions" id="ll-status-decisions">Stage 2 of 3 · Logline</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+<!-- ═══════════════════════ SCREEN 4: CHARACTERS STAGE ═══════════════════════ -->
+<div id="screen-characters" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="ch-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="ch-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="ch-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="ch-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Writers Room · Characters</span>
+            </div>
+            <button class="back-btn" onclick="goToLoglineStageFromChars()">← Logline Stage</button>
+        </div>
+    </header>
+
+    <!-- Logline Context Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">LOCKED LOGLINE</div>
+        <div class="idea-context-title" id="ch-logline-text"
+            style="max-width:600px;font-style:italic;font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout">
+
+        <!-- LEFT: Character Discussion -->
+        <section class="panel panel-discussion" id="ch-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">🎭</span>
+                Character Writers Room
+                <span class="live-badge" id="ch-live-badge" style="display:none">● LIVE</span>
+            </div>
+            <div class="discussion-feed" id="ch-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">✦</div>
+                    <p>Ready to develop characters.<br />Click below to begin.</p>
+                </div>
+            </div>
+            <div class="discussion-input-area" id="ch-input-area">
+                <input type="text" id="ch-prompt" placeholder='"Who are our characters?"' />
+                <button class="send-btn" id="ch-suggest-btn" onclick="suggestCharacters()" title="Auto-suggest protagonist, antagonist, and supporting from your locked idea" style="background:rgba(212,168,75,0.12);border:1px solid rgba(212,168,75,0.35);color:var(--gold);flex-shrink:0;">
+                    <span style="letter-spacing:0.02em">✨ Suggest</span>
+                </button>
+                <button class="send-btn" id="ch-send-btn" onclick="startCharacterDiscussion()">
+                    <span>Develop Characters</span><span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CENTER: Character Options -->
+        <section class="panel panel-ll-options" id="ch-options-panel">
+            <div class="panel-title">
+                <span class="panel-icon">✦</span>
+                Character Options
+                <span class="ch-roster-count" id="ch-roster-count" style="display:none"></span>
+            </div>
+            <div class="ll-options-list" id="ch-options-list">
+                <div class="options-empty">
+                    <div class="empty-icon">◎</div>
+                    <p>Three character proposals<br />will appear here after<br />the writers debate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Character Testing -->
+        <section class="panel panel-testing" id="ch-testing-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◎</span>
+                Character Testing
+            </div>
+
+            <div class="testing-empty" id="ch-testing-empty">
+                <div class="empty-icon" style="font-size:1.2rem">◎</div>
+                <p>Select a character to run<br />the Character Test.</p>
+            </div>
+
+            <div class="testing-results" id="ch-testing-results" style="display:none">
+
+                <div class="ch-test-header">
+                    <div class="ch-test-name" id="ch-test-name">—</div>
+                    <div class="ch-test-role" id="ch-test-role">—</div>
+                </div>
+
+                <div class="score-header">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="score-bg" cx="30" cy="30" r="24" />
+                            <circle class="score-fill" id="ch-score-circle" cx="30" cy="30" r="24"
+                                stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                        </svg>
+                        <div class="score-number" id="ch-score-number">—</div>
+                    </div>
+                    <div class="score-meta">
+                        <div class="score-label">CHARACTER TEST SCORE</div>
+                        <div class="score-verdict" id="ch-score-verdict">—</div>
+                    </div>
+                </div>
+
+                <div class="criteria-list" id="ch-criteria-list"></div>
+                <div class="sw-section" id="ch-sw-section"></div>
+
+                <div class="improvement-section" id="ch-improvement-section" style="display:none">
+                    <div class="improvement-header">
+                        <span class="improvement-icon">⟳</span>
+                        <span class="improvement-title">Suggested Improvements</span>
+                    </div>
+                    <div class="improvement-list" id="ch-improvement-list"></div>
+                </div>
+
+                <div class="testing-actions" id="ch-testing-actions" style="display:none">
+                    <button class="proceed-btn" onclick="lockCharacterAndContinue()">
+                        Add to Roster &amp; Continue →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Character Roster Bar -->
+    <div class="ch-roster-bar" id="ch-roster-bar" style="display:none">
+        <div class="ch-roster-label">CHARACTER ROSTER</div>
+        <div class="ch-roster-list" id="ch-roster-list"></div>
+        <button class="proceed-btn" onclick="goToNextStageFromChars()" style="margin-left:auto;flex-shrink:0">
+            Proceed to Step 5 →
+        </button>
+    </div>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="ch-status-dot"></span>
+                <span id="ch-status-text">Ready — start character discussion.</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="ch-status-decisions">Stage 3 · Characters</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 5: THEME + WORLD STAGE ═══════════════════════ -->
+<div id="screen-theme" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="th-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="th-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="th-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="th-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Writers Room · Theme &amp; World</span>
+            </div>
+            <button class="back-btn" onclick="goToCharactersStageFromTheme()">← Characters</button>
+        </div>
+    </header>
+
+    <!-- Characters Context Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">ROSTER</div>
+        <div class="idea-context-title" id="th-roster-text" style="font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout">
+
+        <!-- LEFT: Theme + World Discussion -->
+        <section class="panel panel-discussion" id="th-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◬</span>
+                Theme &amp; World Writers Room
+                <span class="live-badge" id="th-live-badge" style="display:none">● LIVE</span>
+            </div>
+            <div class="discussion-feed" id="th-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">◬</div>
+                    <p>Characters locked.<br />Click below to explore theme and world.</p>
+                </div>
+            </div>
+            <div class="discussion-input-area" id="th-input-area">
+                <input type="text" id="th-prompt" placeholder='"What does this story mean?"' />
+                <button class="send-btn" id="th-send-btn" onclick="startThemeDiscussion()">
+                    <span>Explore Theme &amp; World</span><span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CENTER: Theme Options + World Options -->
+        <section class="panel panel-ll-options" id="th-options-panel">
+            <div class="th-center-content">
+
+                <!-- Theme Options -->
+                <div class="th-section-header">
+                    <span class="th-section-icon">◈</span>
+                    <span>Theme Options</span>
+                </div>
+                <div class="th-options-list" id="th-theme-list">
+                    <div class="options-empty">
+                        <div class="empty-icon">◈</div>
+                        <p>Theme proposals will appear<br />after the writers debate.</p>
+                    </div>
+                </div>
+
+                <!-- World Options (hidden until theme selected) -->
+                <div id="th-world-section" style="display:none">
+                    <div class="th-section-divider"></div>
+                    <div class="th-section-header">
+                        <span class="th-section-icon">◎</span>
+                        <span>World Options</span>
+                    </div>
+                    <div class="th-options-list" id="th-world-list"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RIGHT: Theme Testing -->
+        <section class="panel panel-testing" id="th-testing-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◎</span>
+                Theme Testing
+            </div>
+
+            <div class="testing-empty" id="th-testing-empty">
+                <div class="empty-icon" style="font-size:1.2rem">◎</div>
+                <p>Select a theme to run<br />the Theme Test.</p>
+            </div>
+
+            <div class="testing-results" id="th-testing-results" style="display:none">
+
+                <div class="ch-test-header">
+                    <div class="ch-test-name" id="th-test-name">—</div>
+                    <div class="ch-test-role" id="th-test-meta"
+                        style="color:var(--text-dim);font-weight:400;letter-spacing:0">—</div>
+                </div>
+
+                <div class="score-header">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="score-bg" cx="30" cy="30" r="24" />
+                            <circle class="score-fill" id="th-score-circle" cx="30" cy="30" r="24"
+                                stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                        </svg>
+                        <div class="score-number" id="th-score-number">—</div>
+                    </div>
+                    <div class="score-meta">
+                        <div class="score-label">THEME TEST SCORE</div>
+                        <div class="score-verdict" id="th-score-verdict">—</div>
+                    </div>
+                </div>
+
+                <div class="criteria-list" id="th-criteria-list"></div>
+                <div class="sw-section" id="th-sw-section"></div>
+
+                <div class="improvement-section" id="th-improvement-section" style="display:none">
+                    <div class="improvement-header">
+                        <span class="improvement-icon">⟳</span>
+                        <span class="improvement-title">Suggested Improvements</span>
+                    </div>
+                    <div class="improvement-list" id="th-improvement-list"></div>
+                </div>
+
+                <div class="testing-actions" id="th-testing-actions" style="display:none">
+                    <button class="proceed-btn" onclick="lockThemeAndShowWorld()">
+                        Lock Theme &amp; Build World →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="th-status-dot"></span>
+                <span id="th-status-text">Ready — start theme discussion.</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="th-status-decisions">Stage 4 · Theme &amp; World</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 6: STRUCTURE + BEATS STAGE ═══════════════════════ -->
+<div id="screen-structure" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="st-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="st-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="st-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="st-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Writers Room · Structure</span>
+            </div>
+            <button class="back-btn" onclick="goToThemeStageFromStructure()">← Theme &amp; World</button>
+        </div>
+    </header>
+
+    <!-- Theme Context Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">THEME</div>
+        <div class="idea-context-title" id="st-theme-text" style="font-style:italic;font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout">
+
+        <!-- LEFT: Structure Discussion -->
+        <section class="panel panel-discussion" id="st-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">▲</span>
+                Structure Writers Room
+                <span class="live-badge" id="st-live-badge" style="display:none">● LIVE</span>
+            </div>
+            <div class="discussion-feed" id="st-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">▲</div>
+                    <p>Theme and world locked.<br />Click below to build your structure.</p>
+                </div>
+            </div>
+            <div class="discussion-input-area" id="st-input-area">
+                <input type="text" id="st-prompt" placeholder='"How does our story move?"' />
+                <button class="send-btn" id="st-send-btn" onclick="startStructureDiscussion()">
+                    <span>Build Structure</span><span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CENTER: Structure Options -->
+        <section class="panel panel-ll-options" id="st-options-panel">
+            <div class="panel-title">
+                <span class="panel-icon">▲</span>
+                Structure Options
+            </div>
+            <div class="st-options-list" id="st-options-list">
+                <div class="options-empty">
+                    <div class="empty-icon">◎</div>
+                    <p>Three structure blueprints<br />will appear after the writers debate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Structure Testing -->
+        <section class="panel panel-testing" id="st-testing-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◎</span>
+                Structure Testing
+            </div>
+
+            <div class="testing-empty" id="st-testing-empty">
+                <div class="empty-icon" style="font-size:1.2rem">◎</div>
+                <p>Select a structure to run<br />the Structure Test.</p>
+            </div>
+
+            <div class="testing-results" id="st-testing-results" style="display:none">
+
+                <div class="ch-test-header">
+                    <div class="ch-test-name" id="st-test-name">—</div>
+                    <div class="ch-test-role" id="st-test-meta"
+                        style="color:var(--text-dim);font-weight:400;letter-spacing:0">—</div>
+                </div>
+
+                <div class="score-header">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="score-bg" cx="30" cy="30" r="24" />
+                            <circle class="score-fill" id="st-score-circle" cx="30" cy="30" r="24"
+                                stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                        </svg>
+                        <div class="score-number" id="st-score-number">—</div>
+                    </div>
+                    <div class="score-meta">
+                        <div class="score-label">STRUCTURE TEST SCORE</div>
+                        <div class="score-verdict" id="st-score-verdict">—</div>
+                    </div>
+                </div>
+
+                <div class="criteria-list" id="st-criteria-list"></div>
+                <div class="sw-section" id="st-sw-section"></div>
+
+                <div class="improvement-section" id="st-improvement-section" style="display:none">
+                    <div class="improvement-header">
+                        <span class="improvement-icon">⟳</span>
+                        <span class="improvement-title">Suggested Improvements</span>
+                    </div>
+                    <div class="improvement-list" id="st-improvement-list"></div>
+                </div>
+
+                <div class="testing-actions" id="st-testing-actions" style="display:none">
+                    <button class="proceed-btn" onclick="lockStructureAndContinue()">
+                        Lock Structure &amp; Continue →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="st-status-dot"></span>
+                <span id="st-status-text">Ready — build your story structure.</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="st-status-decisions">Stage 5 · Structure</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 7: TREATMENT STAGE ═══════════════════════ -->
+<div id="screen-treatment" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="tr-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="tr-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="tr-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="tr-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Writers Room · Treatment</span>
+            </div>
+            <button class="back-btn" onclick="goToStructureStageFromTreatment()">← Structure</button>
+        </div>
+    </header>
+
+    <!-- Structure Context Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">STRUCTURE</div>
+        <div class="idea-context-title" id="tr-structure-text" style="font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout">
+
+        <!-- LEFT: Treatment Discussion -->
+        <section class="panel panel-discussion" id="tr-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">✦</span>
+                Treatment Writers Room
+                <span class="live-badge" id="tr-live-badge" style="display:none">● LIVE</span>
+            </div>
+            <div class="discussion-feed" id="tr-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">✦</div>
+                    <p>Structure locked.<br />Click below to write the treatment.</p>
+                </div>
+            </div>
+            <div class="discussion-input-area" id="tr-input-area">
+                <input type="text" id="tr-prompt" placeholder='"Tell me the story."' />
+                <button class="send-btn" id="tr-send-btn" onclick="startTreatmentDiscussion()">
+                    <span>Write Treatment</span><span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CENTER: Treatment Options -->
+        <section class="panel panel-ll-options" id="tr-options-panel">
+            <div class="panel-title">
+                <span class="panel-icon">✦</span>
+                Treatment Options
+            </div>
+            <div class="tr-options-list" id="tr-options-list">
+                <div class="options-empty">
+                    <div class="empty-icon">◎</div>
+                    <p>2–3 narrative treatments<br />will appear after the debate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Treatment Testing -->
+        <section class="panel panel-testing" id="tr-testing-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◎</span>
+                Treatment Testing
+            </div>
+
+            <div class="testing-empty" id="tr-testing-empty">
+                <div class="empty-icon" style="font-size:1.2rem">◎</div>
+                <p>Select a treatment to run<br />the Narrative Test.</p>
+            </div>
+
+            <div class="testing-results" id="tr-testing-results" style="display:none">
+
+                <div class="ch-test-header">
+                    <div class="ch-test-name" id="tr-test-name">—</div>
+                    <div class="ch-test-role" id="tr-test-meta"
+                        style="color:var(--text-dim);font-weight:400;letter-spacing:0">—</div>
+                </div>
+
+                <div class="score-header">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="score-bg" cx="30" cy="30" r="24" />
+                            <circle class="score-fill" id="tr-score-circle" cx="30" cy="30" r="24"
+                                stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                        </svg>
+                        <div class="score-number" id="tr-score-number">—</div>
+                    </div>
+                    <div class="score-meta">
+                        <div class="score-label">TREATMENT TEST SCORE</div>
+                        <div class="score-verdict" id="tr-score-verdict">—</div>
+                    </div>
+                </div>
+
+                <div class="criteria-list" id="tr-criteria-list"></div>
+                <div class="sw-section" id="tr-sw-section"></div>
+
+                <div class="improvement-section" id="tr-improvement-section" style="display:none">
+                    <div class="improvement-header">
+                        <span class="improvement-icon">⟳</span>
+                        <span class="improvement-title">Suggested Improvements</span>
+                    </div>
+                    <div class="improvement-list" id="tr-improvement-list"></div>
+                </div>
+
+                <div class="testing-actions" id="tr-testing-actions" style="display:none">
+                    <button class="proceed-btn" onclick="lockTreatmentAndContinue()">
+                        Lock Treatment &amp; Continue →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="tr-status-dot"></span>
+                <span id="tr-status-text">Ready — write the treatment.</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="tr-status-decisions">Stage 6 · Treatment</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 7.5: SCENE MAPPING STAGE ═══════════════════════ -->
+<div id="screen-scene-mapping" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="sm-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="sm-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="sm-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="sm-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Writers Room · Scene Mapping</span>
+            </div>
+            <button class="back-btn" onclick="goToTreatmentStageFromSceneMapping()">← Treatment</button>
+        </div>
+    </header>
+
+    <!-- Structure Context Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">STRUCTURE</div>
+        <div class="idea-context-title" id="sm-structure-text" style="font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout" style="display:flex; flex-direction:column; min-height:0; flex:1;">
+
+        <!-- LEFT: Mapping Discussion -->
+        <section class="panel panel-discussion" id="sm-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">⬡</span>
+                Scene Mapping Room
+                <span class="live-badge" id="sm-live-badge" style="display:none">● LIVE</span>
+            </div>
+            <div class="discussion-feed" id="sm-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">⬡</div>
+                    <p>Treatment locked.<br/>Reviewing structure anchors<br/>and mapping scenes below.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER: Scene Plan Timeline -->
+        <section class="panel panel-ll-options" id="sm-timeline-panel">
+            <div class="panel-title">
+                <span class="panel-icon">⬡</span>
+                Scene Map
+                <span class="ch-roster-count" id="sm-count-pill" style="display:none"></span>
+            </div>
+            <div class="sm-timeline" id="sm-timeline-list">
+                <div class="options-empty">
+                    <div class="empty-icon">⬡</div>
+                    <p>Scene map will appear<br/>automatically on arrival.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Config + Anchors Panel -->
+        <section class="panel sm-config-panel" id="sm-config-panel">
+
+            <div class="sm-config-section">
+                <div class="sm-config-label">Scene Count</div>
+                <div class="sm-stepper">
+                    <button class="sm-stepper-btn" id="sm-step-down" onclick="_smAdjustCount(-1)">−</button>
+                    <div class="sm-stepper-val" id="sm-count-display">10</div>
+                    <button class="sm-stepper-btn" id="sm-step-up" onclick="_smAdjustCount(+1)">+</button>
+                </div>
+                <div style="font-size:0.64rem;color:var(--text-dim);margin-top:4px;" id="sm-dist-display">Act 1: 3 · Act 2: 5 · Act 3: 2</div>
+            </div>
+
+            <div class="sm-config-section">
+                <div class="sm-config-label">Act Distribution</div>
+                <div class="sm-dist-presets" id="sm-dist-presets">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+
+            <div class="sm-config-section">
+                <div class="sm-config-label">Pacing Rhythm</div>
+                <div class="sm-rhythm-options" id="sm-rhythm-options">
+                    <label class="sm-rhythm-opt" onclick="_smSetRhythm('balanced')">
+                        <div class="sm-rhythm-radio"></div>
+                        <span class="sm-rhythm-opt-label">Balanced</span>
+                    </label>
+                    <label class="sm-rhythm-opt" onclick="_smSetRhythm('urgent')">
+                        <div class="sm-rhythm-radio"></div>
+                        <span class="sm-rhythm-opt-label">Urgent</span>
+                    </label>
+                    <label class="sm-rhythm-opt" onclick="_smSetRhythm('contemplative')">
+                        <div class="sm-rhythm-radio"></div>
+                        <span class="sm-rhythm-opt-label">Contemplative</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sm-config-section" style="flex:1;overflow-y:auto;min-height:0;">
+                <div class="sm-config-label">Structure Anchors</div>
+                <div class="sm-anchor-list" id="sm-anchor-list">
+                    <div style="font-size:0.68rem;color:var(--text-muted);">Loading anchors…</div>
+                </div>
+            </div>
+
+            <div class="sm-proceed-row">
+                <div id="sm-status-bar" style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+                    <span class="status-dot-idle" id="sm-status-dot"></span>
+                    <span id="sm-status-text" style="font-size:0.68rem;color:var(--text-dim);">Reviewing scene map…</span>
+                </div>
+                <div id="sm-testing-actions">
+                    <button class="sm-approve-btn" id="sm-approve-btn" onclick="approveSceneMap()">
+                        <span>Approve Map and Continue</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="sm-footer-dot"></span>
+                <span id="sm-footer-text">Scene Mapping · Stage 6.5</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="sm-stage-label">Stage 6.5 · Scene Mapping</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 8: SCENE CARDS STAGE ═══════════════════════ -->
+<div id="screen-scenes" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="sc-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="sc-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="sc-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="sc-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Writers Room · Scene Cards</span>
+            </div>
+            <button class="back-btn" onclick="goToTreatmentStageFromScenes()">← Treatment</button>
+        </div>
+    </header>
+
+    <!-- Treatment Context Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">TREATMENT</div>
+        <div class="idea-context-title" id="sc-treatment-text" style="font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout">
+
+        <!-- LEFT: Scene Discussion -->
+        <section class="panel panel-discussion" id="sc-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">▦</span>
+                Scene Writers Room
+                <span class="live-badge" id="sc-live-badge" style="display:none">● LIVE</span>
+            </div>
+            <div class="discussion-feed" id="sc-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">▦</div>
+                    <p>Treatment locked.<br />Click below to build scene cards.</p>
+                </div>
+            </div>
+            <div class="discussion-input-area" id="sc-input-area">
+                <input type="text" id="sc-prompt" placeholder='"Break down the scenes."' />
+                <button class="send-btn" id="sc-send-btn" onclick="startSceneDiscussion()">
+                    <span>Build Scene Cards</span><span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CENTER: Scene Card Deck -->
+        <section class="panel panel-ll-options" id="sc-deck-panel">
+            <div class="panel-title">
+                <span class="panel-icon">▦</span>
+                Scene Deck
+                <span class="ch-roster-count" id="sc-count-pill" style="display:none"></span>
+            </div>
+            <div class="sc-deck-list" id="sc-deck-list">
+                <div class="options-empty">
+                    <div class="empty-icon">▦</div>
+                    <p>Scene cards will appear<br />after the writers debate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Scene Testing Panel -->
+        <section class="panel panel-testing" id="sc-testing-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◎</span>
+                Scene Analysis
+            </div>
+
+            <div class="testing-empty" id="sc-testing-empty">
+                <div class="empty-icon" style="font-size:1.2rem">◎</div>
+                <p>Generate scenes then run<br />the Scene Analysis.</p>
+            </div>
+
+            <div class="testing-results" id="sc-testing-results" style="display:none">
+
+                <!-- Deck Score -->
+                <div class="ch-test-header">
+                    <div class="ch-test-name" id="sc-test-name">Scene Deck Analysis</div>
+                    <div class="ch-test-role" id="sc-test-meta"
+                        style="color:var(--text-dim);font-weight:400;letter-spacing:0">—</div>
+                </div>
+
+                <div class="score-header">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="score-bg" cx="30" cy="30" r="24" />
+                            <circle class="score-fill" id="sc-score-circle" cx="30" cy="30" r="24"
+                                stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                        </svg>
+                        <div class="score-number" id="sc-score-number">—</div>
+                    </div>
+                    <div class="score-meta">
+                        <div class="score-label">DECK SCORE</div>
+                        <div class="score-verdict" id="sc-score-verdict">—</div>
+                    </div>
+                </div>
+
+                <!-- Per-scene flags -->
+                <div class="sc-flag-list" id="sc-flag-list"></div>
+
+                <!-- SW Section -->
+                <div class="sw-section" id="sc-sw-section"></div>
+
+                <!-- Improvement -->
+                <div class="improvement-section" id="sc-improvement-section" style="display:none">
+                    <div class="improvement-header">
+                        <span class="improvement-icon">⟳</span>
+                        <span class="improvement-title">Flagged Scene Fixes</span>
+                    </div>
+                    <div class="improvement-list" id="sc-improvement-list"></div>
+                </div>
+
+                <!-- Approve -->
+                <div class="testing-actions" id="sc-testing-actions" style="display:none">
+                    <button class="proceed-btn" onclick="approveScenesAndContinue()">
+                        Approve Scenes &amp; Continue →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="sc-status-dot"></span>
+                <span id="sc-status-text">Ready — build scene cards.</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="sc-status-decisions">Stage 7 · Scene Cards</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 8.5: PACING STAGE ═══════════════════════ -->
+<div id="screen-pacing" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="pc-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="pc-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="pc-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="pc-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Writers Room · Pacing</span>
+            </div>
+            <button class="back-btn" onclick="goToScenesStageFromPacing()">← Scenes</button>
+        </div>
+    </header>
+
+    <!-- Context bar: approved scene count + rhythm -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">PACING</div>
+        <div class="idea-context-title" id="pc-context-text" style="font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout" style="min-height:0;flex:1;">
+
+        <!-- LEFT: Writers Room (discussion) -->
+        <section class="panel panel-discussion" id="pc-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">⬡</span>
+                Pacing Room
+            </div>
+            <div class="discussion-feed" id="pc-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">⬡</div>
+                    <p>Scene map approved.<br/>Reviewing tension curve<br/>and pacing rhythm below.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER: Tension Graph + Slot Rows -->
+        <section class="panel panel-ll-options" id="pc-timeline-panel">
+            <div class="panel-title">
+                <span class="panel-icon">⬡</span>
+                Tension Curve
+                <span class="ch-roster-count" id="pc-count-pill" style="display:none"></span>
+            </div>
+
+            <!-- SVG Tension Graph -->
+            <div class="pc-graph-wrap" id="pc-graph-wrap">
+                <svg id="pc-tension-svg" class="pc-tension-svg" viewBox="0 0 600 160"
+                     preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="300" y="90" text-anchor="middle"
+                          font-size="11" fill="rgba(255,255,255,0.25)">
+                        Tension curve will render on entry.
+                    </text>
+                </svg>
+            </div>
+
+            <!-- Slot rows (read-only in Phase F) -->
+            <div class="pc-slot-list" id="pc-slot-list">
+                <div class="options-empty">
+                    <div class="empty-icon">⬡</div>
+                    <p>Scene slots will appear<br/>automatically on arrival.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Config + Score Summary -->
+        <section class="panel sm-config-panel" id="pc-config-panel">
+
+            <div class="sm-config-section">
+                <div class="sm-config-label">Variation Score</div>
+                <div class="pc-var-score-wrap">
+                    <div class="pc-var-score-val" id="pc-var-score">—</div>
+                    <div class="pc-var-score-badge" id="pc-var-badge">—</div>
+                </div>
+                <div class="pc-var-hint" id="pc-var-hint" style="font-size:0.62rem;color:var(--text-dim);margin-top:4px;">
+                    Healthy range: 0.65 – 0.85
+                </div>
+            </div>
+
+            <div class="sm-config-section">
+                <div class="sm-config-label">Pacing Rhythm</div>
+                <div id="pc-rhythm-display" style="font-size:0.76rem;color:var(--text-dim);">—</div>
+                <div class="pc-rhythm-override" id="pc-rhythm-override">
+                    <button class="pc-rhythm-btn" id="pcr-balanced"      onclick="_pcSetRhythmOverride('balanced')">Balanced</button>
+                    <button class="pc-rhythm-btn" id="pcr-urgent"        onclick="_pcSetRhythmOverride('urgent')">Urgent</button>
+                    <button class="pc-rhythm-btn" id="pcr-contemplative" onclick="_pcSetRhythmOverride('contemplative')">Contemplative</button>
+                </div>
+            </div>
+
+            <div class="sm-config-section">
+                <div class="sm-config-label">Rest Beats</div>
+                <div id="pc-rest-display" style="font-size:0.72rem;color:var(--text-dim);">—</div>
+            </div>
+
+            <div class="sm-config-section">
+                <div class="sm-config-label">Peak Scenes</div>
+                <div id="pc-peak-display" style="font-size:0.72rem;color:var(--text-dim);">—</div>
+            </div>
+
+            <!-- Flags (Phase H) -->
+            <div class="sm-config-section pc-analysis-section">
+                <div class="sm-config-label">Analysis</div>
+                <div id="pc-flags-list" class="pc-flags-list"></div>
+            </div>
+
+            <div class="sm-proceed-row">
+                <div id="pc-status-bar" style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+                    <span class="status-dot-idle" id="pc-status-dot"></span>
+                    <span id="pc-status-text" style="font-size:0.68rem;color:var(--text-dim);">Reading tension curve…</span>
+                </div>
+                <!-- Phase H: Auto-Balance + Undo -->
+                <div id="pc-balance-row" style="display:flex;gap:6px;margin-bottom:6px;">
+                    <button class="pc-balance-btn" id="pc-balance-btn" onclick="_pcAutoBalance()">
+                        <span>★ Auto-Balance</span>
+                    </button>
+                    <button class="pc-undo-btn" id="pc-undo-btn" onclick="_pcUndoAutoBalance()" style="display:none;">
+                        <span>↩ Undo</span>
+                    </button>
+                </div>
+                <div id="pc-approve-row">
+                    <button class="pc-approve-btn" id="pc-approve-btn" onclick="approvePacingCurve()">
+                        <span>Approve Pacing and Continue</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="pc-footer-dot"></span>
+                <span id="pc-footer-text">Pacing Stage · 8.5</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="pc-stage-label">Stage 8.5 · Pacing Optimization</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 9: SCRIPT WRITING STAGE ═══════════════════════ -->
+<div id="screen-script" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="sw-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="sw-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="sw-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="sw-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Script Writing</span>
+            </div>
+            <button class="back-btn" onclick="goToScenesStageFromScript()">← Scene Cards</button>
+        </div>
+    </header>
+
+    <!-- Scene Progress Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">PROGRESS</div>
+        <div class="idea-context-title" id="sw-progress-text" style="font-size:0.82rem;">Scene 0 of 0</div>
+    </div>
+
+    <main class="logline-layout">
+
+        <!-- LEFT: Scene Selector + Discussion -->
+        <section class="panel panel-discussion" id="sw-left-panel">
+            <div class="panel-title">
+                <span class="panel-icon">▦</span>
+                Scene Navigator
+                <span class="live-badge" id="sw-live-badge" style="display:none">● LIVE</span>
+            </div>
+
+            <!-- Scene List -->
+            <div class="sw-scene-list" id="sw-scene-list"></div>
+
+            <!-- Discussion -->
+            <div class="discussion-feed" id="sw-discussion-feed" style="flex:1;min-height:100px;"></div>
+
+        </section>
+
+        <!-- CENTER: Screenplay Panel -->
+        <section class="panel panel-ll-options" id="sw-script-panel">
+            <div class="panel-title">
+                <span class="panel-icon">✎</span>
+                Screenplay
+                <span class="ch-roster-count" id="sw-scene-tag" style="display:none"></span>
+                <button class="sw-director-toggle" id="sw-director-toggle"
+                        onclick="toggleDirectorVoice()"
+                        title="Director Voice — OFF. Click to activate spatial, body, subtext &amp; rhythm notes.">
+                    🎬 Director
+                </button>
+            </div>
+            <!-- Phase L: Original/Rewrite tab bar (hidden until rewrite available) -->
+            <div class="sw-rw-tabs" id="sw-rw-tabs" style="display:none">
+                <button class="sw-rw-tab active" id="sw-tab-original"   onclick="setRewriteTab('original')">Original</button>
+                <button class="sw-rw-tab"        id="sw-tab-rewrite"    onclick="setRewriteTab('rewrite')">Rewrite</button>
+                <div class="sw-rw-tab-actions">
+                    <button class="sw-approve-orig-btn" id="sw-approve-orig-btn" onclick="approveCurrentScene()">Approve Original</button>
+                    <button class="sw-approve-rw-btn"   id="sw-approve-rw-btn"   onclick="approveRewrite(_swCurrentScene)">Approve Rewrite</button>
+                </div>
+            </div>
+            <div class="sw-screenplay" id="sw-screenplay">
+                <div class="options-empty">
+                    <div class="empty-icon">✎</div>
+                    <p>Select a scene from the navigator<br />to generate its screenplay.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Scene Analysis (was: Script Testing) -->
+        <section class="panel panel-testing" id="sw-testing-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◎</span>
+                Scene Analysis
+            </div>
+
+            <div class="testing-empty" id="sw-testing-empty">
+                <div class="empty-icon" style="font-size:1.2rem">◎</div>
+                <p>Generate a scene's script<br />to test it.</p>
+            </div>
+
+            <div class="testing-results" id="sw-testing-results" style="display:none">
+                <div class="ch-test-header">
+                    <div class="ch-test-name" id="sw-test-name">—</div>
+                    <div class="ch-test-role" id="sw-test-meta"
+                        style="color:var(--text-dim);font-weight:400;letter-spacing:0">—</div>
+                </div>
+
+                <div class="score-header">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="score-bg" cx="30" cy="30" r="24" />
+                            <circle class="score-fill" id="sw-score-circle" cx="30" cy="30" r="24"
+                                stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                        </svg>
+                        <div class="score-number" id="sw-score-number">—</div>
+                    </div>
+                    <div class="score-meta">
+                        <div class="score-label" id="sw-craft-score-label">CRAFT SCORE</div>
+                        <div class="score-verdict" id="sw-score-verdict">—</div>
+                        <div class="sw-score-link-hint" id="sw-score-link-hint" style="display:none">Structural Health ↓</div>
+                    </div>
+                </div>
+
+                <div class="criteria-list" id="sw-criteria-list"></div>
+                <div class="sw-section" id="sw-sw-section"></div>
+
+                <div class="improvement-section" id="sw-improvement-section" style="display:none">
+                    <div class="improvement-header">
+                        <span class="improvement-icon">⟳</span>
+                        <span class="improvement-title">Suggested Improvements</span>
+                    </div>
+                    <div class="improvement-list" id="sw-improvement-list"></div>
+                </div>
+
+                <!-- Phase K: Structural Health Scorecard -->
+                <div class="sw-scorecard" id="sw-scorecard" style="display:none">
+                    <div class="sw-scorecard-header">
+                        <span class="sw-scorecard-title">Structural Health</span>
+                        <span class="sw-scorecard-composite" id="sw-scorecard-composite">—</span>
+                        <span class="sw-scorecard-badge" id="sw-scorecard-badge">—</span>
+                    </div>
+                    <div class="sw-scorecard-bars" id="sw-scorecard-bars"></div>
+                    <div class="sw-scorecard-flags" id="sw-scorecard-flags"></div>
+
+                    <!-- Phase L: Rewrite trigger (user-initiated only) -->
+                    <div class="sw-rewrite-trigger" id="sw-rewrite-trigger" style="display:none">
+                        <button class="sw-rewrite-btn" id="sw-rewrite-btn" onclick="rewriteScene(_swCurrentScene)">
+                            <span>⟳ Suggest Rewrite</span>
+                        </button>
+                        <div class="sw-rewrite-directive" id="sw-rewrite-directive" style="display:none"></div>
+                    </div>
+
+                    <!-- Phase L: Rewrite scorecard (shown after rewrite) -->
+                    <div class="sw-rewrite-scorecard" id="sw-rewrite-scorecard" style="display:none">
+                        <div class="sw-scorecard-header" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+                            <span class="sw-scorecard-title" style="color:#4a7cff;">Rewrite Health</span>
+                            <span class="sw-scorecard-composite" id="sw-rw-composite">—</span>
+                            <span class="sw-scorecard-badge" id="sw-rw-badge">—</span>
+                        </div>
+                        <div class="sw-scorecard-bars" id="sw-rw-bars"></div>
+                    </div>
+                </div>
+
+                <div class="testing-actions" id="sw-testing-actions" style="display:none">
+                    <button class="proceed-btn" id="sw-approve-btn" onclick="approveCurrentScene()">
+                        Approve Scene →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="sw-status-dot"></span>
+                <span id="sw-status-text">Ready — select a scene to write.</span>
+            </div>
+            <div class="status-bar-right">
+                <button class="sw-export-btn" id="sw-export-btn" onclick="exportReport()" style="display:none">★ Export Report</button>
+                <span class="status-decisions" id="sw-status-decisions">Stage 8 · Script Writing</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Phase M: Export Modal (global, sits outside screens) -->
+<div class="export-modal-overlay" id="export-modal" style="display:none" onclick="_closeExportModal(event)">
+    <div class="export-modal-box" id="export-modal-box">
+        <div class="export-modal-header">
+            <span class="export-modal-title">&#9733; Export Production Report</span>
+            <button class="export-close-btn" onclick="closeExportModal()">&#x2715;</button>
+        </div>
+        <div class="export-modal-subtitle" id="export-modal-subtitle">&mdash;</div>
+        <div class="export-modal-actions">
+            <button class="export-action-btn" id="exp-print-btn" onclick="_printReport()">
+                <span class="export-btn-icon">&#11041;</span>
+                <span class="export-btn-label">Print / PDF</span>
+                <span class="export-btn-sub">Print dialog or Save as PDF</span>
+            </button>
+            <button class="export-action-btn" id="exp-dl-btn" onclick="_downloadReport()">
+                <span class="export-btn-icon">&#8595;</span>
+                <span class="export-btn-label">Download HTML</span>
+                <span class="export-btn-sub">Self-contained .html file</span>
+            </button>
+            <button class="export-action-btn" id="exp-copy-btn" onclick="_copyScript()">
+                <span class="export-btn-icon">&#8984;</span>
+                <span class="export-btn-label">Copy Script</span>
+                <span class="export-btn-sub">Plain text to clipboard</span>
+            </button>
+        </div>
+        <div class="export-modal-status" id="export-modal-status"></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════ SCREEN 10: REWRITE + DEEP ANALYSIS ═══════════════════════ -->
+<div id="screen-rewrite" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="rw-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="rw-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="rw-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="rw-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Deep Analysis · Rewrite</span>
+            </div>
+            <button class="back-btn" onclick="goToScriptStageFromRewrite()">← Script</button>
+        </div>
+    </header>
+
+    <!-- Script Status Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">SCREENPLAY</div>
+        <div class="idea-context-title" id="rw-script-status" style="font-size:0.82rem;">—</div>
+    </div>
+
+    <main class="logline-layout">
+
+        <!-- LEFT: Deep Discussion -->
+        <section class="panel panel-discussion" id="rw-discussion-panel">
+            <div class="panel-title">
+                <span class="panel-icon">⬡</span>
+                Deep Analysis Room
+                <span class="live-badge" id="rw-live-badge" style="display:none">● LIVE</span>
+            </div>
+            <div class="discussion-feed" id="rw-discussion-feed">
+                <div class="discussion-empty">
+                    <div class="empty-icon">⬡</div>
+                    <p>Script complete.<br />Click below to run deep analysis.</p>
+                </div>
+            </div>
+            <div class="discussion-input-area" id="rw-input-area">
+                <input type="text" id="rw-prompt" placeholder='"Analyze everything."' />
+                <button class="send-btn" id="rw-send-btn" onclick="startDeepAnalysis()">
+                    <span>Run Deep Analysis</span><span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CENTER: Issues + Rewrite Suggestions -->
+        <section class="panel panel-ll-options" id="rw-center-panel">
+            <div class="panel-title">
+                <span class="panel-icon">⬡</span>
+                Critical Issues &amp; Rewrites
+            </div>
+            <div class="rw-issues-list" id="rw-issues-list">
+                <div class="options-empty">
+                    <div class="empty-icon">⬡</div>
+                    <p>Issues & rewrite suggestions<br />will appear after analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Full Script Score -->
+        <section class="panel panel-testing" id="rw-testing-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◎</span>
+                Script Report
+            </div>
+
+            <div class="testing-empty" id="rw-testing-empty">
+                <div class="empty-icon" style="font-size:1.2rem">◎</div>
+                <p>Run deep analysis to see<br />the full script report.</p>
+            </div>
+
+            <div class="testing-results" id="rw-testing-results" style="display:none">
+
+                <div class="ch-test-header">
+                    <div class="ch-test-name" id="rw-test-name">Full Script Report</div>
+                    <div class="ch-test-role" id="rw-test-meta"
+                        style="color:var(--text-dim);font-weight:400;letter-spacing:0">—</div>
+                </div>
+
+                <div class="score-header">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 60 60">
+                            <circle class="score-bg" cx="30" cy="30" r="24" />
+                            <circle class="score-fill" id="rw-score-circle" cx="30" cy="30" r="24"
+                                stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                        </svg>
+                        <div class="score-number" id="rw-score-number">—</div>
+                    </div>
+                    <div class="score-meta">
+                        <div class="score-label">SCRIPT QUALITY SCORE</div>
+                        <div class="score-verdict" id="rw-score-verdict">—</div>
+                    </div>
+                </div>
+
+                <!-- Delta badge (hidden on first run) -->
+                <div class="rw-delta-badge" id="rw-delta-badge" style="display:none">
+                    <span id="rw-delta-text"></span>
+                </div>
+
+                <div class="criteria-list" id="rw-criteria-list"></div>
+                <div class="sw-section" id="rw-sw-section"></div>
+
+                <div class="testing-actions" id="rw-testing-actions" style="display:none">
+                    <button class="proceed-btn" id="rw-apply-btn" onclick="applySelectedRewrites()">
+                        Apply Selected Rewrites
+                    </button>
+                </div>
+
+                <div class="testing-actions" id="rw-final-actions" style="display:none">
+                    <button class="proceed-btn" onclick="finalizeScript()">
+                        Finalize Script ✓
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle" id="rw-status-dot"></span>
+                <span id="rw-status-text">Ready — run deep analysis.</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="rw-status-decisions">Stage 9 · Deep Analysis</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ═══════════════════════ SCREEN 11: EXPORT + STORY BIBLE ═══════════════════════ -->
+<div id="screen-export" class="screen">
+
+    <header class="room-header">
+        <div class="room-header-left">
+            <span class="logo-icon-sm">◈</span>
+            <span class="room-logo-text">CineOS</span>
+            <span class="room-separator">|</span>
+            <span id="ex-project-name" class="room-project-name">Project Title</span>
+            <span class="room-badge" id="ex-badge">Short · Drama</span>
+        </div>
+        <div class="room-header-right">
+            <div class="brain-pill has-data" id="ex-brain-pill">
+                <span class="brain-pill-dot"></span>
+                <span id="ex-brain-text">Story Brain Active</span>
+            </div>
+            <div class="stage-indicator">
+                <div class="stage-dot active"></div>
+                <span>Export · Final</span>
+            </div>
+            <button class="back-btn" onclick="goToRewriteStageFromExport()">← Rewrite</button>
+        </div>
+    </header>
+
+    <!-- Pipeline Complete Bar -->
+    <div class="idea-context-bar">
+        <div class="idea-context-label">STATUS</div>
+        <div class="idea-context-title" id="ex-pipeline-status" style="font-size:0.82rem;">Pipeline Complete — Ready to
+            Export</div>
+    </div>
+
+    <main class="ex-layout">
+
+        <!-- LEFT: Export Controls -->
+        <section class="panel ex-controls-panel" id="ex-controls-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◈</span>
+                Export Center
+            </div>
+
+            <div class="ex-control-group">
+                <div class="ex-control-label">STORY BIBLE</div>
+                <div class="ex-control-desc">Complete production document with all story elements.</div>
+                <button class="ex-action-btn" id="ex-bible-btn" onclick="generateStoryBible()">
+                    <span class="ex-btn-icon">◈</span>
+                    <span>Generate Story Bible</span>
+                </button>
+            </div>
+
+            <div class="ex-control-group">
+                <div class="ex-control-label">FULL SCREENPLAY</div>
+                <div class="ex-control-desc">Professional format screenplay with all scenes.</div>
+                <button class="ex-action-btn" id="ex-script-btn" onclick="generateFullScreenplay()">
+                    <span class="ex-btn-icon">✎</span>
+                    <span>Generate Screenplay</span>
+                </button>
+            </div>
+
+            <div class="ex-control-group">
+                <div class="ex-control-label">PIPELINE SUMMARY</div>
+                <div class="ex-control-desc">All decisions made across 10 stages.</div>
+                <button class="ex-action-btn" id="ex-summary-btn" onclick="showPipelineSummary()">
+                    <span class="ex-btn-icon">▦</span>
+                    <span>View Pipeline</span>
+                </button>
+            </div>
+
+            <!-- Pipeline stages list -->
+            <div class="ex-pipeline-stages" id="ex-pipeline-stages"></div>
+        </section>
+
+        <!-- CENTER: Document Viewer -->
+        <section class="panel ex-doc-panel" id="ex-doc-panel">
+            <div class="panel-title">
+                <span class="panel-icon">◈</span>
+                <span id="ex-doc-title">Document Viewer</span>
+                <button class="ex-copy-btn" id="ex-copy-btn" onclick="copyExportToClipboard()" style="display:none">Copy
+                    to Clipboard</button>
+            </div>
+            <div class="ex-document" id="ex-document">
+                <div class="options-empty">
+                    <div class="empty-icon" style="font-size:2rem">◈</div>
+                    <p style="font-size:0.88rem">CineOS Pipeline Complete</p>
+                    <p style="font-size:0.76rem;color:var(--text-dim)">Select an export option from the left
+                        panel<br />to generate your production package.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot-idle active" id="ex-status-dot"></span>
+                <span id="ex-status-text">Pipeline complete — choose an export.</span>
+            </div>
+            <div class="status-bar-right">
+                <span class="status-decisions" id="ex-status-decisions">Stage 10 · Export</span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+  <script src="app.js"></script>
+</body>
+
+</html>
